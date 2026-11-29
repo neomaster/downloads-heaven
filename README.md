@@ -2,6 +2,22 @@
 
 Gerenciador profissional de **downloads e uploads** para desktop (Electron), com visual **Modern Blue** — concorrente direto de IDM + FileZilla + Cyberduck + qBittorrent.
 
+## Capturas de tela
+
+<p align="center">
+  <img src="docs/screenshots/main.png" alt="Fila de transferências" width="860" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/download.png" alt="Novo Download" width="420" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/upload.png" alt="Novo Upload" width="420" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="Configurações" width="860" />
+</p>
+
 ## Protocolos suportados
 
 ### Download
@@ -81,7 +97,6 @@ Gerenciador profissional de **downloads e uploads** para desktop (Electron), com
 - 🔁 Fila com limite configurável de transferências simultâneas
 - 🧲 Torrents e magnet links com contagem de peers em tempo real
 - 🪞 Metalink com espelhos rotativos e checksum
-- 📂 Pasta padrão de downloads: **`H:\Neomaster`** no Windows (criada automaticamente; configurável) — fallback `~/Neomaster` em outros sistemas
 - 🎨 Interface Modern Blue: tema escuro azul-marinho com acentos em gradiente
 
 ## Como executar
