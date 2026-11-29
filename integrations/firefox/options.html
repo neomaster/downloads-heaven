@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Downloads Heaven — Opções</title>
+<style>
+  :root { --blue:#1b4f8c; --blue2:#2f6fb8; --bg:#f5f7fa; --card:#fff; --line:#dfe5ec; --txt:#22303f; --mut:#6b7a8c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101722; --card:#18212f; --line:#2a3648; --txt:#e8ecf1; --mut:#93a3b5; } }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 620px; margin: 28px auto; padding: 0 16px; }
+  h1 { font-size: 19px; margin: 0 0 4px; color: var(--blue); }
+  p.sub { margin: 0 0 18px; color: var(--mut); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing:.5px; color: var(--mut); margin: 0 0 12px; }
+  label { display: block; margin-bottom: 12px; }
+  label span { display: block; margin-bottom: 4px; font-size: 13px; }
+  label small { color: var(--mut); font-weight: normal; }
+  input[type=text], input[type=number], input[type=password] {
+    width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--txt); font: inherit; }
+  .chk { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+  .chk input { margin-top: 3px; }
+  button { font: inherit; background: var(--blue); border: 0; color: #fff; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+  button:hover { background: var(--blue2); }
+  #msg { margin-left: 10px; color: var(--blue2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Downloads Heaven — integração com o navegador</h1>
+  <p class="sub">Estas opções controlam como o navegador conversa com o aplicativo local.</p>
+
+  <div class="card">
+    <h2>Conexão</h2>
+    <label><span>Porta do aplicativo <small>(padrão 47921)</small></span>
+      <input type="number" id="port" min="1" max="65535"></label>
+    <label><span>Token <small>(opcional; use o mesmo valor em Configurações → Integração no app)</small></span>
+      <input type="password" id="token" placeholder="deixe em branco se não usar"></label>
+  </div>
+
+  <div class="card">
+    <h2>Captura de downloads</h2>
+    <div class="chk"><input type="checkbox" id="takeover">
+      <label for="takeover" style="margin:0"><span style="margin:0">Assumir os downloads do navegador</span>
+        <small>Ao clicar em um arquivo, o navegador cancela e o Downloads Heaven baixa em segmentos, com pausa e retomada.</small></label></div>
+    <label><span>Tamanho mínimo (MB) <small>— arquivos menores continuam no navegador</small></span>
+      <input type="number" id="takeoverMinMB" min="0" step="0.5"></label>
+    <label><span>Somente estas extensões <small>— vazio = todas. Ex.: zip, rar, iso, mp4</small></span>
+      <input type="text" id="takeoverExts" placeholder="zip, rar, 7z, iso, exe, mp4, mkv"></label>
+  </div>
+
+  <div class="card">
+    <h2>Detecção</h2>
+    <div class="chk"><input type="checkbox" id="sniffMedia">
+      <label for="sniffMedia" style="margin:0"><span style="margin:0">Farejar vídeos e playlists M3U/M3U8 (HLS/DASH)</span>
+        <small>Mostra no ícone quantas mídias foram vistas na aba atual.</small></label></div>
+    <div class="chk"><input type="checkbox" id="notify">
+      <label for="notify" style="margin:0"><span style="margin:0">Mostrar notificações do navegador</span></label></div>
+  </div>
+
+  <button id="save">Salvar</button><span id="msg"></span>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

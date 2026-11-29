@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Downloads Heaven",
+  "version": "../package.json",
+  "identifier": "com.neomaster.downloadsheaven",
+  "build": {
+    "frontendDist": "../src/renderer"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Downloads Heaven",
+        "width": 1280,
+        "height": 848,
+        "minWidth": 1000,
+        "minHeight": 640,
+        "decorations": false,
+        "backgroundColor": "#121826",
+        "center": true,
+        "resizable": true,
+        "shadow": true,
+        "dragDropEnabled": true,
+        "visible": true,
+        "focus": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "deb",
+      "appimage",
+      "dmg"
+    ],
+    "icon": [
+      "../build/icon.png",
+      "../build/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/dh-core"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "torrent"
+        ],
+        "name": "Arquivo BitTorrent",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "metalink",
+          "meta4"
+        ],
+        "name": "Arquivo Metalink",
+        "role": "Editor"
+      }
+    ],
+    "publisher": "Neomaster",
+    "copyright": "Copyright © 2026 Neomaster",
+    "category": "Utility",
+    "shortDescription": "Gerenciador de downloads e uploads multiprotocolo",
+    "longDescription": "Downloads e uploads em HTTP/1.1, HTTPS, HTTP/2, HTTP/3, BitTorrent, Magnet, Metalink, FTP, FTPS, SFTP, WebDAV, S3, Google Drive, OneDrive, Dropbox, Mega, MediaFire e HLS, com coletor de links e integração com os navegadores.",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../integrations": "integrations"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": true,
+        "languages": [
+          "PortugueseBR",
+          "English",
+          "Spanish"
+        ]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0"
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "downloadsheaven"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Dependências e artefatos de build
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+*.map
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+build/sidecar/
+
+# Segredos e dados locais do usuário — nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+!.github/**/*.yml
+*token*.json
+*credentials*
+settings.json
+transfers.json
+stats.json
+.downloads-heaven-key
+*-token.json
+gdrive-token.json
+onedrive-token.json
+dropbox-token.json
+
+# IDEs / caches locais
+.idea/
+.vscode/
+*.swp
+.cache/
+coverage/
+tmp/
+temp/

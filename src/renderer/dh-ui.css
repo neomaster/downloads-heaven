@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Downloads Heaven — tokens e componentes (CSS puro)
+   Uso: <html data-theme="dark"> ou <html data-theme="light">
+   Fontes: Inter (texto) e Space Grotesk (títulos e números)
+   ========================================================================== */
+/* Fontes externas ficam de fora: o CSP do Electron só permite 'self'.
+   Inter / Space Grotesk caem no system-ui quando não estão instaladas. */
+
+/* ---------- Tokens ---------- */
+:root, [data-theme="dark"] {
+  --bg: #0D1015;        --side: #11151B;      --surface: #151A21;   --surface2: #1C232C;
+  --border: #262E39;    --text: #E8ECF2;      --muted: #98A3B3;
+  --accent: #5AA9F5;    --onaccent: #07121F;  --accentsoft: rgba(90,169,245,.14); --accentline: rgba(90,169,245,.40);
+  --ok: #4FD1B0;        --oksoft: rgba(79,209,176,.14);
+  --warn: #E9B24F;      --warnsoft: rgba(233,178,79,.14);
+  --danger: #F27B7E;    --dangersoft: rgba(242,123,126,.14);
+  --track: #2A3340;     --hover: rgba(255,255,255,.06);  --toggleoff: #46515F;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #F3F5F8;        --side: #EBEEF3;      --surface: #FFFFFF;   --surface2: #EEF1F5;
+  --border: #D9DFE7;    --text: #141A22;      --muted: #556070;
+  --accent: #1D6FD0;    --onaccent: #FFFFFF;  --accentsoft: rgba(29,111,208,.10); --accentline: rgba(29,111,208,.40);
+  --ok: #0B7A60;        --oksoft: rgba(11,122,96,.10);
+  --warn: #956000;      --warnsoft: rgba(149,96,0,.12);
+  --danger: #C23037;    --dangersoft: rgba(194,48,55,.10);
+  --track: #DCE2EA;     --hover: rgba(20,26,34,.06);     --toggleoff: #98A4B4;
+  color-scheme: light;
+}
+:root {
+  --font-text: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", Inter, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --r-sm: 8px; --r-md: 10px; --r-lg: 12px; --r-xl: 16px;
+}
+
+/* ---------- Base ---------- */
+.dh-app { background: var(--bg); color: var(--text); font: 400 14px/1.4 var(--font-text); }
+.dh-h1 { margin: 0; font: 600 28px var(--font-display); letter-spacing: -.02em; }
+.dh-h2 { margin: 0; font: 600 17px var(--font-display); letter-spacing: -.01em; }
+.dh-num { font: 600 24px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.dh-seclabel { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dh-muted { color: var(--muted); font-size: 12px; }
+.dh-mono { font-family: var(--font-mono); font-size: 12px; }
+:where(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::placeholder { color: var(--muted); opacity: 1; }
+
+/* ---------- Cartão ---------- */
+.dh-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); }
+
+/* ---------- Botões (40px; use .dh-btn--lg em diálogos = 44px) ---------- */
+.dh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
+  height: 40px; padding: 0 14px; border-radius: var(--r-md); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: 500 14px var(--font-text); text-decoration: none; cursor: pointer; }
+.dh-btn:hover { background: var(--hover); }
+.dh-btn--primary { padding: 0 18px; border-color: transparent; background: var(--accent); color: var(--onaccent); font-weight: 600; }
+.dh-btn--primary:hover { background: var(--accent); filter: brightness(1.08); }
+.dh-btn--ghost { border-color: transparent; background: transparent; }
+.dh-btn--danger { background: transparent; color: var(--danger); font-weight: 600; }
+.dh-btn--lg { height: 44px; border-radius: var(--r-lg); }
+.dh-btn--sm { height: 36px; font-size: 13px; }
+.dh-btn[disabled], .dh-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.dh-icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--muted); cursor: pointer; }
+.dh-icon-btn:hover { background: var(--hover); }
+
+/* ---------- Campos ---------- */
+.dh-label { font-size: 13px; font-weight: 600; }
+.dh-input, .dh-select, .dh-textarea { box-sizing: border-box; width: 100%; height: 44px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg); color: var(--text); font: 400 14px var(--font-text); }
+.dh-textarea { height: auto; padding: 12px 14px; resize: vertical; }
+.dh-input:disabled { opacity: .55; cursor: not-allowed; }
+.dh-check { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+/* Interruptor: <button class="dh-switch" role="switch" aria-checked="true"> */
+.dh-switch { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px;
+  background: var(--toggleoff); cursor: pointer; transition: background .15s; }
+.dh-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform .15s, background .15s; }
+.dh-switch[aria-checked="true"] { background: var(--accent); }
+.dh-switch[aria-checked="true"]::after { transform: translateX(16px); background: var(--onaccent); }
+
+/* Abas / segmentos: <div class="dh-seg"><button aria-pressed="true">Todos</button>…</div> */
+.dh-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.dh-seg > button { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 500 13px var(--font-text); cursor: pointer; }
+.dh-seg > button:hover { background: var(--hover); }
+.dh-seg > button[aria-pressed="true"] { background: var(--surface2); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+
+/* ---------- Estados ---------- */
+.dh-chip { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--surface2); color: var(--muted); }
+.dh-chip--active  { background: var(--accentsoft); color: var(--accent); }
+.dh-chip--paused  { background: var(--warnsoft);   color: var(--warn); }
+.dh-chip--done    { background: var(--oksoft);     color: var(--ok); }
+.dh-chip--failed  { background: var(--dangersoft); color: var(--danger); }
+
+/* Progresso: <div class="dh-progress"><div class="dh-progress__fill" style="width:70%"></div></div> */
+.dh-progress { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.dh-progress__fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.dh-progress--paused .dh-progress__fill { background: var(--warn); }
+.dh-progress--done .dh-progress__fill   { background: var(--ok); }
+.dh-progress--failed .dh-progress__fill { background: var(--danger); }
+
+/* ---------- Layout do app ---------- */
+.dh-shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.dh-sidebar { flex: 1 1 248px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px; padding: 20px 14px;
+  background: var(--side); border-right: 1px solid var(--border); }
+.dh-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; }
+.dh-nav { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--r-md);
+  color: var(--text); font-weight: 500; text-decoration: none; }
+.dh-nav:hover { background: var(--hover); }
+.dh-nav[aria-current="page"] { background: var(--accentsoft); color: var(--accent); font-weight: 600; }
+.dh-badge { padding: 2px 8px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-size: 12px; font-weight: 600; }
+.dh-nav[aria-current="page"] .dh-badge { background: var(--accent); color: var(--onaccent); }
+.dh-statusbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+  padding: 12px 32px; background: var(--side); border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+
+/* ---------- Linha de transferência ---------- */
+.dh-list { overflow-x: auto; }
+.dh-row { display: grid; grid-template-columns: 40px minmax(0,3fr) minmax(190px,2.2fr) 110px 100px 168px;
+  align-items: center; padding: 14px 16px; border-top: 1px solid var(--border); }
+.dh-row--head { border-top: 0; padding: 10px 16px; }
+.dh-row[aria-selected="true"] { background: var(--accentsoft); }
+.dh-ext { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md);
+  background: var(--surface2); color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .03em; }
+.dh-ext--active { background: var(--accentsoft); color: var(--accent); }
+.dh-ext--paused { background: var(--warnsoft); color: var(--warn); }
+.dh-ext--failed { background: var(--dangersoft); color: var(--danger); }
+
+/* ---------- Estatística ---------- */
+.dh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 20px; padding: 20px 24px; }
+
+/* ==========================================================================
+   Exemplo de linha de transferência
+   <div class="dh-row" aria-selected="false">
+     <input class="dh-check" type="checkbox" aria-label="Selecionar TOTK_Update_v1.4.3.nsp">
+     <div style="display:flex;gap:12px;align-items:center">
+       <div class="dh-ext dh-ext--active">NSP</div>
+       <div><div style="font-weight:500">TOTK_Update_v1.4.3.nsp</div><div class="dh-muted">Mega · 8 conexões</div></div>
+     </div>
+     <div><div class="dh-progress"><div class="dh-progress__fill" style="width:70%"></div></div>
+          <div class="dh-muted"><b style="color:var(--accent)">Baixando</b> · 860 MB de 1,2 GB · 70%</div></div>
+     <div>18,4 MB/s</div><div class="dh-muted">20 s</div>
+     <div><button class="dh-icon-btn" aria-label="Pausar">…</button></div>
+   </div>
+   ========================================================================== */

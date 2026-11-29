@@ -1,0 +1,102 @@
+{
+  "manifest_version": 3,
+  "name": "Downloads Heaven Integration",
+  "version": "1.5.0",
+  "description": "Captura downloads e detecta vídeos reais: YouTube, Hotmart, Eduzz, Kiwify, Panda, Vimeo, M3U/M3U8, HLS/DASH e players de curso.",
+  "permissions": [
+    "contextMenus",
+    "notifications",
+    "downloads",
+    "cookies",
+    "storage",
+    "tabs",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://*/*",
+    "https://*/*",
+    "*://*.youtube.com/*",
+    "*://*.youtu.be/*",
+    "*://*.googlevideo.com/*",
+    "*://*.ytimg.com/*",
+    "*://*.hotmart.com/*",
+    "*://*.hotm.art/*",
+    "*://*.cloudfront.net/*",
+    "*://*.vimeocdn.com/*",
+    "*://*.akamaized.net/*",
+    "*://*.b-cdn.net/*",
+    "*://*.mediadelivery.net/*",
+    "*://*.pandavideo.com.br/*",
+    "*://*.eduzz.com/*",
+    "*://*.kiwify.com.br/*",
+    "*://*.kiwify.com/*",
+    "*://*.cademi.com.br/*",
+    "*://*.memberkit.com.br/*",
+    "*://*.stream.mux.com/*",
+    "*://*.videodelivery.net/*",
+    "*://*.spalla.io/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://youtube.com/*",
+        "*://youtu.be/*",
+        "*://music.youtube.com/*"
+      ],
+      "js": ["youtube-sniff.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.hotmart.com/*",
+        "*://*.hotm.art/*",
+        "*://play.hotmart.com/*",
+        "*://player.hotmart.com/*",
+        "*://app.hotmart.com/*",
+        "*://club.hotmart.com/*",
+        "*://consumer.hotmart.com/*",
+        "*://*.eduzz.com/*",
+        "*://*.myeduzz.com/*",
+        "*://*.astronauta.eduzz.com/*",
+        "*://*.kiwify.com.br/*",
+        "*://*.kiwify.com/*",
+        "*://*.kiwify.app/*",
+        "*://*.monetizze.com.br/*",
+        "*://*.braip.com/*",
+        "*://*.ticto.com.br/*",
+        "*://*.ticto.app/*",
+        "*://*.cademi.com.br/*",
+        "*://*.memberkit.com.br/*",
+        "*://*.lastlink.com/*",
+        "*://*.greenn.com.br/*",
+        "*://*.herospark.com/*",
+        "*://*.perfectpay.com.br/*",
+        "*://*.digitalmanager.guru/*",
+        "*://*.pandavideo.com.br/*",
+        "*://*.pandavideo.com/*",
+        "*://*.vimeo.com/*",
+        "*://player.vimeo.com/*",
+        "*://*.spalla.io/*",
+        "*://*.wistia.com/*",
+        "*://*.wistia.net/*",
+        "*://*.jmvstream.com/*"
+      ],
+      "js": ["player-sniff.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": { "128": "icon128.png" },
+  "action": {
+    "default_title": "Downloads Heaven",
+    "default_popup": "popup.html",
+    "default_icon": { "128": "icon128.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

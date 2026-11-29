@@ -1,0 +1,32 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissões do Downloads Heaven (Tauri v2). Os controles de janela precisam estar aqui: sem \"core:window:allow-close\" o botão fechar falha em silêncio. \"allow-destroy\" é a última garantia caso o fechamento normal seja recusado.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-show",
+    "core:window:allow-set-focus",
+    "core:event:default",
+    "shell:allow-open",
+    "dialog:allow-open",
+    "opener:default",
+    "opener:allow-open-path",
+    "opener:allow-reveal-item-in-dir",
+    "notification:default",
+    "deep-link:default",
+    "core:window:allow-destroy",
+    "core:window:allow-hide",
+    "core:window:allow-unminimize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-is-visible"
+  ]
+}
